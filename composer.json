@@ -43,6 +43,23 @@
             "Gemvc\\Database\\Connection\\Contracts\\Tests\\": "tests/"
         }
     },
+    "archive": {
+        "exclude": [
+            "/tests",
+            "/.github",
+            "/.phpunit.cache",
+            "/phpunit.xml",
+            "/phpstan.neon",
+            "/RELEASE_NOTES.md",
+            "/COMPATIBILITY_ANALYSIS.md",
+            "/LOCAL_INTEGRATION_COMPLETE.md",
+            "/LOCAL_INTEGRATION_TEST.md",
+            "/PRE_PUBLISH_REVIEW.md",
+            "/REFACTORING_NEEDED.md",
+            "/STATUS.md",
+            "/TEST_RESULTS.md"
+        ]
+    },
     "minimum-stability": "stable",
     "prefer-stable": true
 }
