@@ -80,8 +80,9 @@ class InterfaceIntegrationTest extends TestCase
         
         // This is the pattern consumers must use
         if ($driver instanceof \PDO) {
-            $this->assertTrue(true, 'Type checking works correctly');
             // PHPStan knows $driver is \PDO here
+            // Verify type narrowing works by using PDO-specific method
+            $this->assertIsString($driver->getAttribute(\PDO::ATTR_SERVER_VERSION));
         } else {
             $this->fail('Should be PDO instance');
         }
@@ -106,10 +107,10 @@ class InterfaceIntegrationTest extends TestCase
         $this->assertTrue($connection->inTransaction());
         $this->assertTrue($connection->commit());
         
-        // Manager should NOT have transaction methods
-        $manager = $this->createMock(ConnectionManagerInterface::class);
+        // Manager should NOT have transaction methods (use reflection on interface, not mock)
+        $reflection = new \ReflectionClass(ConnectionManagerInterface::class);
         $this->assertFalse(
-            method_exists($manager, 'beginTransaction'),
+            $reflection->hasMethod('beginTransaction'),
             'Manager should NOT have beginTransaction (SRP/DIP)'
         );
     }

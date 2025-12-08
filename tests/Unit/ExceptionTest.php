@@ -72,16 +72,28 @@ class ExceptionTest extends TestCase
     {
         try {
             throw new ConnectionFailedException('Connection failed');
-            $this->fail('Should have thrown ConnectionFailedException');
         } catch (ConnectionFailedException $e) {
-            $this->assertEquals('Connection failed', $e->getMessage());
+            $this->assertSame('Connection failed', $e->getMessage());
+            return;
         }
+        
+        // @phpstan-ignore-next-line
+        $this->fail('Expected ConnectionFailedException was not thrown');
+    }
 
+    /**
+     * Test that TransactionException can be thrown and caught
+     */
+    public function testTransactionExceptionCanBeThrown(): void
+    {
         try {
             throw new TransactionException('Transaction failed');
-            $this->fail('Should have thrown TransactionException');
         } catch (TransactionException $e) {
-            $this->assertEquals('Transaction failed', $e->getMessage());
+            $this->assertSame('Transaction failed', $e->getMessage());
+            return;
         }
+        
+        // @phpstan-ignore-next-line
+        $this->fail('Expected TransactionException was not thrown');
     }
 }
