@@ -59,6 +59,7 @@ Designed to work with multiple database drivers:
 - ✅ PSR-12 coding standards
 - ✅ Full PHPDoc documentation
 - ✅ MIT License
+- ✅ Optimized package distribution (tests and dev files excluded from production package)
 
 ## 📋 Requirements
 
@@ -69,6 +70,8 @@ Designed to work with multiple database drivers:
 ```bash
 composer require gemvc/connection-contracts
 ```
+
+**Note:** Unit tests and development files are excluded from the distributed package to keep the package size minimal. Tests are available in the GitHub repository for contributors and development purposes.
 
 ## 📖 Usage Example
 
