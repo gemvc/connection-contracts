@@ -1,6 +1,6 @@
-# Release Notes - v1.0.0
+# Release Notes - v1.0.1
 
-## 🎉 Initial Stable Release
+## 🎉 Stable Release
 
 We're excited to announce the first stable release of `gemvc/connection-contracts` - a production-ready package that defines database connection contracts for the GEMVC framework.
 
