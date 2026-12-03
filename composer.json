@@ -34,8 +34,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Gemvc\\Database\\Connection\\Contracts\\": "src/Gemvc/Database/Connection/Contracts/",
-            "Gemvc\\Database\\Connection\\": "src/Gemvc/Database/Connection/"
+            "Gemvc\\Database\\Connection\\Contracts\\": "src/Gemvc/Database/Connection/Contracts/"
         }
     },
     "autoload-dev": {

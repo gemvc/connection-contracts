@@ -25,15 +25,10 @@ This package defines the contracts (interfaces) for database connection manageme
 - `ConnectionFailedException` - Connection failure exception
 - `TransactionException` - Transaction-related exception
 
-### Utilities
-
-- `ConnectionManagerAdapter` - Framework-agnostic adapter for wrapping legacy managers
-- `ConnectionManagerFactory` - Factory for creating connection managers from legacy implementations
-
 ## Installation
 
 ```bash
-composer require gemvc/connection-contracts
+composer require gemvc/connection-contracts:^2.0
 ```
 
 ## Usage
@@ -67,6 +62,9 @@ if ($driver instanceof \PDO) {
 $connection->beginTransaction();
 // ... do work ...
 $connection->commit();
+
+// Release connection back to pool/cache (pass discard: true if broken)
+$manager->releaseConnection($connection);
 ```
 
 ## Key Design Decisions
@@ -86,13 +84,17 @@ Transaction methods (`beginTransaction`, `commit`, `rollback`, `inTransaction`) 
 - Manager manages pool lifecycle
 - Connection executes operations
 
+### Release vs Discard Semantics
+
+`ConnectionManagerInterface::releaseConnection(ConnectionInterface $connection, bool $discard = false)` separates healthy recycling (`$discard = false`) from closing/evicting broken connections (`$discard = true`).
+
 ## Requirements
 
-- PHP >= 8.1
+- PHP >= 8.2
 
 ## Status
 
-✅ **Stable** - Version 1.0.0
+✅ **Stable** - Version 2.0.0
 
 This package is production-ready and follows SOLID principles with PHPStan Level 9 compliance.
 
