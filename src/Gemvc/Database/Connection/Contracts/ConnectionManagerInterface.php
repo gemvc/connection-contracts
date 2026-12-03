@@ -30,12 +30,19 @@ interface ConnectionManagerInterface
     public function getConnection(string $poolName = 'default'): ?ConnectionInterface;
 
     /**
-     * Release a connection back to the pool
+     * Release a connection back to the pool/cache, or discard it if broken
+     *
+     * - When `$discard` is `false` (default), healthy connections are recycled:
+     *   pooled managers return them to the pool, and caching managers keep them
+     *   cached for reuse within the request.
+     * - When `$discard` is `true`, broken/unusable connections are closed and
+     *   evicted instead of being recycled.
      *
      * @param ConnectionInterface $connection The connection to release
+     * @param bool $discard True to close/evict a broken connection instead of recycling it
      * @return void
      */
-    public function releaseConnection(ConnectionInterface $connection): void;
+    public function releaseConnection(ConnectionInterface $connection, bool $discard = false): void;
 
     /**
      * Get connection pool statistics

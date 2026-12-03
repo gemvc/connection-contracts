@@ -32,7 +32,7 @@ class ConnectionInterfaceTest extends TestCase
         
         $requiredMethods = [
             'getConnection',
-            'releaseConnection',
+            'release',
             'beginTransaction',
             'commit',
             'rollback',
@@ -67,23 +67,20 @@ class ConnectionInterfaceTest extends TestCase
     }
 
     /**
-     * Test that releaseConnection() accepts ?object
+     * Test that release() takes no parameters and returns void
      */
-    public function testReleaseConnectionParameterType(): void
+    public function testReleaseMethodSignature(): void
     {
         $reflection = new \ReflectionClass(ConnectionInterface::class);
-        $method = $reflection->getMethod('releaseConnection');
+        $method = $reflection->getMethod('release');
         $parameters = $method->getParameters();
 
-        $this->assertCount(1, $parameters, 'releaseConnection() should have one parameter');
-        
-        $param = $parameters[0];
-        $type = $param->getType();
-        
-        $this->assertNotNull($type, 'releaseConnection() parameter should have type');
-        $this->assertInstanceOf(\ReflectionNamedType::class, $type, 'releaseConnection() parameter type should be ReflectionNamedType');
-        $this->assertEquals('object', $type->getName(), 'releaseConnection() parameter should be object');
-        $this->assertTrue($type->allowsNull(), 'releaseConnection() parameter should allow null');
+        $this->assertCount(0, $parameters, 'release() should take no parameters');
+
+        $returnType = $method->getReturnType();
+        $this->assertNotNull($returnType, 'release() should have return type');
+        $this->assertInstanceOf(\ReflectionNamedType::class, $returnType, 'release() return type should be ReflectionNamedType');
+        $this->assertEquals('void', $returnType->getName(), 'release() should return void');
     }
 
     /**

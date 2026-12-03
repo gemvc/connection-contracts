@@ -91,7 +91,7 @@ class ConnectionManagerInterfaceTest extends TestCase
     }
 
     /**
-     * Test that releaseConnection() accepts ConnectionInterface
+     * Test that releaseConnection() accepts ConnectionInterface and optional bool $discard = false
      */
     public function testReleaseConnectionParameterType(): void
     {
@@ -99,19 +99,29 @@ class ConnectionManagerInterfaceTest extends TestCase
         $method = $reflection->getMethod('releaseConnection');
         $parameters = $method->getParameters();
 
-        $this->assertCount(1, $parameters, 'releaseConnection() should have one parameter');
-        
-        $param = $parameters[0];
-        $type = $param->getType();
-        
-        $this->assertNotNull($type, 'releaseConnection() parameter should have type');
-        $this->assertInstanceOf(\ReflectionNamedType::class, $type, 'releaseConnection() parameter type should be ReflectionNamedType');
+        $this->assertCount(2, $parameters, 'releaseConnection() should have two parameters');
+
+        $connectionParam = $parameters[0];
+        $connectionType = $connectionParam->getType();
+
+        $this->assertNotNull($connectionType, 'releaseConnection() first parameter should have type');
+        $this->assertInstanceOf(\ReflectionNamedType::class, $connectionType, 'releaseConnection() first parameter type should be ReflectionNamedType');
         $this->assertEquals(
             'Gemvc\\Database\\Connection\\Contracts\\ConnectionInterface',
-            $type->getName(),
-            'releaseConnection() parameter should be ConnectionInterface'
+            $connectionType->getName(),
+            'releaseConnection() first parameter should be ConnectionInterface'
         );
-        $this->assertFalse($type->allowsNull(), 'releaseConnection() parameter should NOT allow null');
+        $this->assertFalse($connectionType->allowsNull(), 'releaseConnection() first parameter should NOT allow null');
+
+        $discardParam = $parameters[1];
+        $discardType = $discardParam->getType();
+
+        $this->assertEquals('discard', $discardParam->getName(), 'Second parameter should be named discard');
+        $this->assertNotNull($discardType, 'discard parameter should have type');
+        $this->assertInstanceOf(\ReflectionNamedType::class, $discardType, 'discard parameter type should be ReflectionNamedType');
+        $this->assertEquals('bool', $discardType->getName(), 'discard parameter should be bool');
+        $this->assertTrue($discardParam->isDefaultValueAvailable(), 'discard parameter should have a default value');
+        $this->assertFalse($discardParam->getDefaultValue(), 'discard parameter should default to false');
     }
 
     /**

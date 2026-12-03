@@ -34,12 +34,15 @@ interface ConnectionInterface
     public function getConnection(): ?object;
 
     /**
-     * Release the connection back to the pool
+     * Release or close this connection instance
      *
-     * @param object|null $connection The connection object to release
+     * For pooled connections (e.g. OpenSwoole/Hyperf), returns the underlying
+     * connection back to the pool. For non-pooled connections (e.g. PDO),
+     * clears the underlying driver reference and resets transaction state.
+     *
      * @return void
      */
-    public function releaseConnection(?object $connection): void;
+    public function release(): void;
 
     /**
      * Begin a database transaction
