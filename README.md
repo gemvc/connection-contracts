@@ -86,7 +86,8 @@ Transaction methods (`beginTransaction`, `commit`, `rollback`, `inTransaction`) 
 
 ### Release vs Discard Semantics
 
-`ConnectionManagerInterface::releaseConnection(ConnectionInterface $connection, bool $discard = false)` separates healthy recycling (`$discard = false`) from closing/evicting broken connections (`$discard = true`).
+- `ConnectionManagerInterface::releaseConnection(ConnectionInterface $connection, bool $discard = false): void` separates healthy recycling (`$discard = false`) from closing/evicting broken connections (`$discard = true`).
+- `ConnectionInterface::release(): void` releases or closes an individual connection instance (returning pooled connections to the pool, or clearing the underlying driver reference and resetting transaction state for non-pooled connections).
 
 ## Requirements
 

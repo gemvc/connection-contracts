@@ -1,8 +1,10 @@
-# Compatibility Analysis: New Contracts vs Current Code
+# Compatibility Analysis: Legacy `DatabaseManagerInterface` vs `connection-contracts` v2.0
 
-## Current Situation
+> **Status (v2.0.0):** The migration from the legacy `DatabaseManagerInterface` is **complete**. `gemvc/connection-contracts: ^2.0` is now implemented directly by `gemvc/connection-pdo: ^2.0`, `gemvc/connection-openswoole: ^2.0`, and `gemvc/library` (5.19.0+). The sections below are preserved as historical architectural rationale for why `ConnectionManagerInterface` and `ConnectionInterface` were separated.
 
-### Old Interface (`DatabaseManagerInterface`)
+## Historical Context
+
+### Legacy Interface (`DatabaseManagerInterface`)
 ```php
 interface DatabaseManagerInterface {
     public function getConnection(string $poolName = 'default'): ?\PDO;  // Returns PDO directly
@@ -11,15 +13,17 @@ interface DatabaseManagerInterface {
 }
 ```
 
-### New Contracts (`ConnectionManagerInterface` + `ConnectionInterface`)
+### Current Contracts (`ConnectionManagerInterface` + `ConnectionInterface`, v2.0)
 ```php
 interface ConnectionManagerInterface {
     public function getConnection(string $poolName = 'default'): ?ConnectionInterface;  // Returns ConnectionInterface
-    // NO transaction methods (architectural correction #2)
+    public function releaseConnection(ConnectionInterface $connection, bool $discard = false): void;
+    // NO transaction methods (SRP/DIP)
 }
 
 interface ConnectionInterface {
     public function getConnection(): ?object;  // Returns ?object (not ?\PDO)
+    public function release(): void;           // Release/close connection instance
     public function beginTransaction(): bool;  // On Connection
     // ...
 }
