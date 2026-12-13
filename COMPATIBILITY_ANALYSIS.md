@@ -49,17 +49,9 @@ interface ConnectionInterface {
 
 ## Current Code Status
 
-### ✅ **Current Code Still Works**
+Historical note from the 1.x era. **This is not the 2.0.0 state.**
 
-- Current implementations (`SimplePdoDatabaseManager`, etc.) still implement old `DatabaseManagerInterface`
-- Current code (`UniversalQueryExecuter`, etc.) still uses old interface
-- **No breaking changes** - old code continues working
-
-### ⚠️ **New Contracts Are Separate**
-
-- New contracts exist in separate namespace
-- They don't conflict with old code
-- But they're not being used yet
+`gemvc/library` 5.19.0+, `gemvc/connection-pdo` 2.0, and `gemvc/connection-openswoole` 2.0 implement `ConnectionManagerInterface` and `ConnectionInterface` from this package. `UniversalQueryExecuter` uses those contracts, including `$discard` on `releaseConnection()`. Do not treat the paragraphs below as a live migration checklist.
 
 ## What Needs to Happen
 
